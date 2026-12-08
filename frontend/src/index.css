@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Earthy palette
+  Sunshine #ffc926 · Cream #f3e8cc · Crisp Carrot #f96015
+  Tomato Burst #d52518 · Forest Green #18542a · Kiwi #9a8c05
+*/
+:root {
+  --bg: 243 232 204; --surface: 251 245 230; --raised: 234 220 184; --line: 218 200 158;
+  --ink: 20 50 28; --muted: 96 92 66; --brand: 216 74 8; --brand2: 213 37 24; --gold: 110 100 4;
+  /* Chart series, fixed order, validated for colour-blind separation on each mode's surface. */
+  --c1: #d84a08; --c2: #3b6fb6; --c3: #1f7a45; --grid: rgb(20 50 28 / .1);
+  color-scheme: light;
+}
+.dark {
+  --bg: 15 42 23; --surface: 22 56 31; --raised: 30 70 40; --line: 44 88 55;
+  --ink: 243 232 204; --muted: 190 182 148; --brand: 249 96 21; --brand2: 232 64 42; --gold: 255 201 38;
+  --c1: #f96015; --c2: #5b8fd9; --c3: #4fa86a; --grid: rgb(243 232 204 / .1);
+  color-scheme: dark;
+}
+/* Veg Mode re-tints the whole app forest and kiwi. */
+:root.veg { --brand: 24 84 42; --brand2: 112 104 6; }
+.dark.veg { --brand: 164 178 44; --brand2: 96 160 78; }
+
+@layer base {
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  h1, h2 { font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1; font-synthesis: none; }
+  h3 { @apply font-display tracking-tight; }
+  ::selection { background: #ffc926; color: #14321c; }
+  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; }
+  img { -webkit-user-drag: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  @media (min-width: 1800px) { .wrap { max-width: 100rem; } }
+  .card { @apply rounded-[1.75rem] border border-line bg-surface; }
+  .eyebrow { @apply text-[11px] font-extrabold uppercase tracking-[0.28em] text-gold; }
+  .accent-serif { @apply font-serif font-normal normal-case italic; letter-spacing: 0; }
+  .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-extrabold transition duration-300 active:scale-95 disabled:pointer-events-none disabled:opacity-50; }
+  /* Poster buttons: a hard offset shadow that "presses" on click. */
+  .btn-primary { @apply btn shine border-2 border-ink bg-brand text-white shadow-[3px_3px_0_0_rgb(var(--ink))] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_rgb(var(--ink))] active:translate-x-[3px] active:translate-y-[3px] active:scale-100 active:shadow-none; }
+  .btn-sun { @apply btn shine border-2 border-[#123f20] bg-[#ffc926] text-[#123f20] shadow-[3px_3px_0_0_#123f20] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#123f20] active:translate-x-[3px] active:translate-y-[3px] active:scale-100 active:shadow-none; }
+  .btn-ghost { @apply btn border-2 border-line bg-surface hover:border-ink hover:bg-ink hover:text-bg; }
+  .chip { @apply inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-line bg-surface px-4 py-2 text-sm font-bold transition duration-300 hover:-translate-y-0.5 hover:border-ink; }
+  .chip-on { @apply border-ink bg-ink text-bg hover:border-ink; }
+  .input { @apply w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-sm outline-none transition placeholder:text-muted focus:border-brand; }
+}
+
+/* A light sweep across buttons and photos on hover. */
+.shine::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%); transform: translateX(-120%); }
+.shine:hover::after, .group:hover .shine::after { transform: translateX(120%); transition: transform .8s ease; }
+
+.gold-text { background: linear-gradient(100deg, #ffc926, #f96015 35%, #ffe08a 50%, #f96015 65%, #ffc926); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite; }
+@keyframes sheen { to { background-position: -220% center; } }
+
+/* Paper grain for poster panels. */
+.grain { background-image: radial-gradient(rgb(255 255 255 / .08) 1px, transparent 1px); background-size: 4px 4px; }
+.paper { background-image: radial-gradient(rgb(var(--ink) / .05) 1px, transparent 1px); background-size: 5px 5px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.shimmer { background: linear-gradient(90deg, rgb(var(--raised)) 25%, rgb(var(--line)) 50%, rgb(var(--raised)) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes float { 50% { transform: translateY(-12px); } }
+.float { animation: float 6s ease-in-out infinite; }
+.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.wobble { animation: wobble 4s ease-in-out infinite; }
+@keyframes blob { 0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; } 50% { border-radius: 58% 42% 38% 62% / 56% 61% 39% 44%; } }
+.blob { animation: blob 9s ease-in-out infinite; }
+
+/* Theme switch: no per-element fades, one quick cross-fade of the whole page. */
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; animation-timing-function: ease; }
+
+/* Thin themed scrollbar on desktop. */
+@media (pointer: fine) {
+  html { scrollbar-color: rgb(var(--brand)) rgb(var(--bg)); scrollbar-width: thin; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+}

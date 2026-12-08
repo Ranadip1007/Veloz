@@ -1,0 +1,17 @@
+{
+  "name": "veloz",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend --include=dev",
+    "dev": "concurrently -n api,web \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "start": "npm start --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "test": "npm test --prefix backend",
+    "seed:demo": "npm run seed:demo --prefix backend --"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

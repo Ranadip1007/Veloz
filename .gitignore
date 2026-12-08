@@ -1,0 +1,29 @@
+# Dependencies (reinstalled with npm run install:all)
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Secrets: never commit real env files, keys or certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Database dumps and exports (may contain customer data)
+dump/
+*.dump
+*.sql
+
+# Logs, editor and OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
